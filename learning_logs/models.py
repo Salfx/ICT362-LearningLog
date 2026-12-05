@@ -1,5 +1,8 @@
 
+"""Models for the Learning Log application."""
+
 from django.db import models
+from django.conf import settings
 
 
 class Topic(models.Model):
@@ -7,6 +10,12 @@ class Topic(models.Model):
 
     text = models.CharField(max_length=200)
     date_added = models.DateTimeField(auto_now_add=True)
+
+    # The user who owns this topic.
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE
+    )
 
     def __str__(self):
         """Return the topic name."""

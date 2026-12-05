@@ -3,20 +3,42 @@
 
 {% block content %}
 
-<h2>Topics</h2>
+<div class="mb-4">
+    <h1>Topics</h1>
 
-<p>Here are the topics I am learning about:</p>
+    <p class="lead">
+        Here are the topics I am learning about:
+    </p>
+</div>
 
-<ul>
+<div class="list-group mb-4">
+
     {% for topic in topics %}
-        <li>
-            <a href="{% url 'learning_logs:topic_detail' topic.id %}">
-                {{ topic.text }}
-            </a>
-        </li>
+
+        <a href="{% url 'learning_logs:topic_detail' topic.id %}"
+           class="list-group-item list-group-item-action">
+
+            {{ topic.text }}
+
+        </a>
+
     {% empty %}
-        <li>No topics have been added yet.</li>
+
+        <div class="list-group-item">
+            No topics have been added yet.
+        </div>
+
     {% endfor %}
-</ul>
+
+</div>
+
+<p>
+    <a href="{% url 'learning_logs:new_topic' %}"
+       class="btn btn-primary">
+
+        Add a New Topic
+
+    </a>
+</p>
 
 {% endblock content %}

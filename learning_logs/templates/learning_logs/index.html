@@ -3,11 +3,37 @@
 
 {% block content %}
 
-<p>SalvadorFelix's Learning Log</p>
+<div class="p-5 mb-4 bg-light rounded-3">
 
-<p>
-    Learning Log helps you keep track of your learning,
-    for any topic you're learning about.
-</p>
+    <div class="container-fluid py-4">
+
+        <h1 class="display-4">
+            SalvadorFelix's Learning Log
+        </h1>
+
+        <p class="lead">
+            Learning Log helps you keep track of your
+            learning, for any topic you're learning about.
+        </p>
+
+        {% if user.is_authenticated %}
+
+            <a class="btn btn-primary btn-lg"
+               href="{% url 'learning_logs:topics' %}">
+                View My Topics
+            </a>
+
+        {% else %}
+
+            <a class="btn btn-primary btn-lg"
+               href="{% url 'accounts:register' %}">
+                Register to Get Started
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
 
 {% endblock content %}

@@ -1,0 +1,41 @@
+
+{% extends 'learning_logs/base.html' %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-lg-8">
+
+        <h1 class="mb-3">Add a New Entry</h1>
+
+        <p class="lead">
+            Topic:
+            <a href="{% url 'learning_logs:topic_detail' topic.id %}">
+                {{ topic.text }}
+            </a>
+        </p>
+
+        <p>Enter what you learned about this topic:</p>
+
+        <form action="{% url 'learning_logs:new_entry' topic.id %}"
+              method="post">
+
+            {% csrf_token %}
+            {% bootstrap_form form %}
+
+            <button type="submit" class="btn btn-primary">
+                Add Entry
+            </button>
+
+            <a href="{% url 'learning_logs:topic_detail' topic.id %}"
+               class="btn btn-secondary ms-2">
+                Back to Topic
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock content %}
