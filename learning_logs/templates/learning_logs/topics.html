@@ -11,33 +11,31 @@
     </p>
 </div>
 
-<div class="list-group mb-4">
+{% for topic in topics %}
 
-    {% for topic in topics %}
-
-        <a href="{% url 'learning_logs:topic_detail' topic.id %}"
-           class="list-group-item list-group-item-action">
-
-            {{ topic.text }}
-
-        </a>
-
-    {% empty %}
-
-        <div class="list-group-item">
-            No topics have been added yet.
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title mb-0">
+                <a href="{% url 'learning_logs:topic_detail' topic.id %}"
+                   class="text-decoration-none">
+                    {{ topic.text }}
+                </a>
+            </h5>
         </div>
+    </div>
 
-    {% endfor %}
+{% empty %}
 
-</div>
+    <div class="alert alert-info">
+        No topics have been added yet.
+    </div>
 
-<p>
+{% endfor %}
+
+<p class="mt-4">
     <a href="{% url 'learning_logs:new_topic' %}"
        class="btn btn-primary">
-
         Add a New Topic
-
     </a>
 </p>
 
